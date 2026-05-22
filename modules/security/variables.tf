@@ -16,3 +16,8 @@ variable "secret_id" {
   description = "ID of the secret in AWS Secrets Manager for database credentials"
   type        = string
 }
+
+variable "secret_arn" {
+  description = "ARN of the secret in AWS Secrets Manager for database credentials"
+  type        = string
+}

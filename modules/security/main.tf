@@ -1,35 +1,33 @@
+data "aws_ec2_managed_prefix_list" "cloudfront_origin" {
+  name = "com.amazonaws.global.cloudfront.origin-facing"
+}
+
 resource "aws_security_group" "ec2_sg" {
   name        = "${var.project_name}-ec2-sg"
   description = "Security group for EC2 instances in ${var.project_name}"
   vpc_id      = var.vpc_id
 
   ingress {
-    description      = "Allow HTTP from CDN"
-    from_port        = 80
-    to_port          = 80
-    protocol         = "tcp"
-  }
-
-  ingress {
-    description      = "Allow HTTPS from CDN"
-    from_port        = 443
-    to_port          = 443
-    protocol         = "tcp"
+    description     = "Allow HTTP from CDN"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
+    prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront_origin.id]
   }
 
   egress {
-    description      = "Allow all outbound traffic"
-    from_port        = 0
-    to_port          = 0
-    protocol         = "-1"
-    cidr_blocks      = ["0.0.0.0/0"]
+    description = "Allow all outbound traffic"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
   }
   ingress {
-    description      = "Allow SSH from specified location"
-    from_port        = 22
-    to_port          = 22
-    protocol         = "tcp"
-    cidr_blocks      = [var.ssh_location]
+    description = "Allow SSH from specified location"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [var.ssh_location]
   }
 }
 
@@ -67,7 +65,7 @@ resource "aws_iam_role_policy" "secret_access" {
           "secretsmanager:GetSecretValue",
           "secretsmanager:DescribeSecret"
         ]
-        Resource = "arn:aws:secretsmanager:*:*:secret:${var.secret_id}*"
+        Resource = var.secret_arn
       }
     ]
   })
@@ -76,5 +74,5 @@ resource "aws_iam_role_policy" "secret_access" {
 resource "aws_iam_instance_profile" "ec2_instance_profile" {
   name = "${var.project_name}-ec2-instance-profile"
   role = aws_iam_role.ec2_ecr_role.name
-  
+
 }

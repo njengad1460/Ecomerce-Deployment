@@ -1,72 +1,50 @@
 variable "project_name" {
   description = "Project name"
-  type = string
+  type        = string
 }
 
 variable "instance_type" {
-  description = "EC2 instance type for the Auto Scaling Group"
-  type = string
+  description = "EC2 instance type"
+  type        = string
 }
 
 variable "subnet_id" {
-  description = "ID of the subnet where the Auto Scaling Group will be launched"
-  type = list(string)
+  description = "ID of the subnet where the EC2 instance will be launched"
+  type        = string
 }
+
 variable "ec2_sg_id" {
-  description = "ID of the security group for EC2 instances"
-  type = string
-}
-variable "target_group_arn" {
-  description = "ARN of the target group for the Auto Scaling Group"
-  type = string
-}
-variable "backed_target_group_arn" {
-  description = "ARN of the target group for the Auto Scaling Group"
-  type = string
+  description = "ID of the security group for the EC2 instance"
+  type        = string
 }
 
-variable "min_size" {
-  description = "Minimum number of instances in the Auto Scaling Group"
-  type = number
-}
-
-variable "max_size" {
-  description = "Maximum number of instances in the Auto Scaling Group"
-  type = number
-}
-
-variable "desired_capacity" {
-  description = "Desired number of instances in the Auto Scaling Group"
-  type = number
-}
-
-variable "enable_auto_scaling" {
-  description = "Whether to enable auto scaling based on CPU utilization"
-  type = bool
-  default = false
-}
-
-variable "iami_instance_profile_name" {
-  description = "Name of the IAM instance profile for EC2 instances to access ECR and Secrets Manager"
-  type = string
+variable "iam_instance_profile_name" {
+  description = "Name of the IAM instance profile for EC2"
+  type        = string
 }
 
 variable "backend_image_uri" {
-  description = "URI of the Docker image in ECR for the backend application"
-  type = string
+  description = "URI of the backend Docker image in ECR"
+  type        = string
 }
 
 variable "frontend_image_uri" {
-  description = "URI of the Docker image in ECR for the frontend application"
-  type = string
+  description = "URI of the frontend Docker image in ECR"
+  type        = string
 }
 
 variable "region" {
-  description = "AWS region for the Auto Scaling Group"
-  type = string
+  description = "AWS region"
+  type        = string
 }
 
 variable "secret_id" {
-  description = "ID of the secret in AWS Secrets Manager for database credentials"
+  description = "ID of the secret in AWS Secrets Manager"
   type        = string
+}
+
+variable "key_name" {
+  description = "Optional EC2 key pair name for SSH access"
+  type        = string
+  default     = null
 }

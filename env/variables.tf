@@ -32,27 +32,6 @@ variable "ssh_location" {
   type        = string
 }
 
-variable "min_size" {
-  description = "Min size of ASG"
-  type        = number
-}
-
-variable "max_size" {
-  description = "Max size of ASG"
-  type        = number
-}
-
-variable "desired_capacity" {
-  description = "Desired capacity of ASG"
-  type        = number
-}
-
-variable "enable_autoscaling" {
-  description = "Whether to enable autoscaling"
-  type        = bool
-  default     = false
-}
-
 variable "backend_image_uri" {
   description = "URI of the Backend Docker image in ECR"
   type        = string
@@ -63,12 +42,13 @@ variable "frontend_image_uri" {
   type        = string
 }
 
-variable "secret_id" {
-  description = "Secrets Manager secret ID for this environment"
-  type        = string
-}
-
 variable "instance_type" {
   description = "EC2 instance type"
   type        = string
+}
+
+variable "key_name" {
+  description = "Optional EC2 key pair name for SSH access"
+  type        = string
+  default     = null
 }

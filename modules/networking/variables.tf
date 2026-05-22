@@ -3,15 +3,15 @@ variable "vpc_cidr" {
   type        = string
 }
 
-variable "public_subnet_cidrs" {
-  description = "List of CIDR blocks for public subnets"
-  type        = map(object({
-    az = string
+variable "public_subnets" {
+  description = "Public subnet definitions keyed by name"
+  type = map(object({
     cidr = string
+    az   = string
   }))
 }
 
 variable "project_name" {
   description = "Name of the project for tagging"
-  type        = bool
+  type        = string
 }
