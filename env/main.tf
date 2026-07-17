@@ -36,11 +36,15 @@ module "asg" {
   subnet_id                 = module.networking.public_subnet_ids[0]
   ec2_sg_id                 = module.security.ec2_sg_id
   iam_instance_profile_name = module.security.ec2_instance_profile_name
-  backend_image_uri         = var.backend_image_uri
-  frontend_image_uri        = var.frontend_image_uri
+  backend_image_uri         = "${module.ecr.backend_repository_url}:latest"
+  frontend_image_uri        = "${module.ecr.frontend_repository_url}:latest"
   region                    = var.region
   secret_id                 = module.secrets.secret_id
   key_name                  = var.key_name
+  cognito_user_pool_id      = var.cognito_user_pool_id
+  cognito_client_id         = var.cognito_client_id
+  admin_group_names         = var.admin_group_names
+  s3_bucket_name            = var.s3_bucket_name
 }
 
 module "cdn_serverless" {

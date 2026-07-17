@@ -8,7 +8,7 @@ resource "aws_secretsmanager_secret" "database_secret" {
 resource "aws_secretsmanager_secret_version" "database_secret_version" {
   secret_id = aws_secretsmanager_secret.database_secret.id
   secret_string = jsonencode({
-    MONGO_URI  = "mongodb://change-me:27017/ecommerce"
-    JWT_SECRET = "change-me-in-aws-console"
+    DB_ROOT_PASSWORD = "davy2026"
+    DB_PASSWORD      = "davy2026"
   })
 }

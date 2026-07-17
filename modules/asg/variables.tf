@@ -48,3 +48,24 @@ variable "key_name" {
   type        = string
   default     = null
 }
+
+variable "cognito_user_pool_id" {
+  description = "Cognito User Pool ID for API JWT auth"
+  type        = string
+}
+
+variable "cognito_client_id" {
+  description = "Cognito App Client ID"
+  type        = string
+}
+
+variable "admin_group_names" {
+  description = "Comma-separated list of Cognito admin group names"
+  type        = string
+  default     = "admin,Admin,Admins"
+}
+
+variable "s3_bucket_name" {
+  description = "S3 bucket name for certificate file uploads"
+  type        = string
+}

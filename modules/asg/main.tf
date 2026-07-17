@@ -3,7 +3,7 @@ data "aws_ami" "ubuntu" {
 
   filter {
     name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-*"]
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
   }
 
   filter {
@@ -23,11 +23,15 @@ resource "aws_instance" "app" {
   key_name               = var.key_name
 
   user_data = templatefile("${path.module}/user-data.sh", {
-    project_name       = var.project_name
-    secret_id          = var.secret_id
-    region             = var.region
-    backend_image_uri  = var.backend_image_uri
-    frontend_image_uri = var.frontend_image_uri
+    project_name         = var.project_name
+    secret_id            = var.secret_id
+    region               = var.region
+    backend_image_uri    = var.backend_image_uri
+    frontend_image_uri   = var.frontend_image_uri
+    cognito_user_pool_id = var.cognito_user_pool_id
+    cognito_client_id    = var.cognito_client_id
+    admin_group_names    = var.admin_group_names
+    s3_bucket_name       = var.s3_bucket_name
   })
 
   tags = {
