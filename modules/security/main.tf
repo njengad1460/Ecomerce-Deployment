@@ -76,3 +76,21 @@ resource "aws_iam_instance_profile" "ec2_instance_profile" {
   role = aws_iam_role.ec2_ecr_role.name
 
 }
+
+resource "aws_iam_role_policy" "s3_access" {
+  name = "${var.project_name}-s3-access-policy"
+  role = aws_iam_role.ec2_ecr_role.name
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:PutObject",
+          "s3:GetObject"
+        ]
+        Resource = "arn:aws:s3:::${var.s3_bucket_name}/*"
+      }
+    ]
+  })
+}

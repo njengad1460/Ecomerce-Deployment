@@ -26,7 +26,8 @@ module "security" {
   vpc_id       = module.networking.vpc_id
   ssh_location = var.ssh_location
   secret_id    = module.secrets.secret_id
-  secret_arn   = module.secrets.secret_arn
+  secret_arn     = module.secrets.secret_arn
+  s3_bucket_name = var.s3_bucket_name
 }
 
 module "asg" {

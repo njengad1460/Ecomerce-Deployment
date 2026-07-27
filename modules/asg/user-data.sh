@@ -136,6 +136,7 @@ COGNITO_USER_POOL_ID=${cognito_user_pool_id}
 COGNITO_CLIENT_ID=${cognito_client_id}
 ADMIN_GROUP_NAMES=${admin_group_names}
 S3_BUCKET_NAME=${s3_bucket_name}
+AWS_S3_BUCKET_NAME=${s3_bucket_name}
 EOF
 
 chmod 600 /home/ubuntu/.env

@@ -21,3 +21,8 @@ variable "secret_arn" {
   description = "ARN of the secret in AWS Secrets Manager for database credentials"
   type        = string
 }
+
+variable "s3_bucket_name" {
+  description = "Name of the S3 bucket for certificate uploads"
+  type        = string
+}
