@@ -132,6 +132,10 @@ DB_PORT=3306
 NODE_ENV=production
 PORT=3000
 AWS_REGION=${region}
+COGNITO_USER_POOL_ID=${cognito_user_pool_id}
+COGNITO_CLIENT_ID=${cognito_client_id}
+ADMIN_GROUP_NAMES=${admin_group_names}
+S3_BUCKET_NAME=${s3_bucket_name}
 EOF
 
 chmod 600 /home/ubuntu/.env
@@ -235,6 +239,17 @@ services:
       - /home/ubuntu/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - sky-network
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtower
+    restart: unless-stopped
+    environment:
+      - AWS_REGION=${region}
+      - WATCHTOWER_POLL_INTERVAL=300
+      - WATCHTOWER_CLEANUP=true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:
   db_data:

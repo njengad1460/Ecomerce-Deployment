@@ -1,25 +1,10 @@
-#!/bin/bash
 
-# Deploy script for Ecomerce-Deployment infrastructure
-# This script sets environment variables and runs Terraform
 
 set -e  # Exit on any error
 
 echo "🚀 Starting Terraform deployment..."
 
-# Check if password variables are already set in environment
-if [ -z "$TF_VAR_db_root_password" ] || [ -z "$TF_VAR_db_password" ]; then
-    echo "❌ Database password environment variables not set!"
-    echo ""
-    echo "Please set the following environment variables before running this script:"
-    echo "  export TF_VAR_db_root_password='your_root_password'"
-    echo "  export TF_VAR_db_password='your_app_password'"
-    echo ""
-    echo "Then run this script again."
-    exit 1
-fi
-
-echo "✅ Database passwords loaded from environment"
+echo "✅ Passwords are now managed externally via AWS console"
 echo "📁 Changing to env directory..."
 
 cd env

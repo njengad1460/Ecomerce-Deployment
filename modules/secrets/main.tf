@@ -7,8 +7,15 @@ resource "aws_secretsmanager_secret" "database_secret" {
 
 resource "aws_secretsmanager_secret_version" "database_secret_version" {
   secret_id = aws_secretsmanager_secret.database_secret.id
+  
   secret_string = jsonencode({
-    DB_ROOT_PASSWORD = var.db_root_password
-    DB_PASSWORD      = var.db_password
+    DB_ROOT_PASSWORD = "to be updated directly from secret manager"
+    DB_PASSWORD      = "to be updated directly from secret manager"
   })
+
+  lifecycle {
+    ignore_changes = [
+      secret_string,
+    ]
+  }
 }
