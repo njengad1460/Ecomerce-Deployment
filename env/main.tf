@@ -3,9 +3,11 @@ provider "aws" {
 }
 
 module "secrets" {
-  source       = "../modules/secrets"
-  project_name = var.project_name
-  environment  = var.environment
+  source           = "../modules/secrets"
+  project_name     = var.project_name
+  environment      = var.environment
+  db_root_password = var.db_root_password
+  db_password      = var.db_password
 }
 
 module "ecr" {

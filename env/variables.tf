@@ -73,3 +73,15 @@ variable "s3_bucket_name" {
   description = "S3 bucket name for certificate file uploads"
   type        = string
 }
+
+variable "db_root_password" {
+  description = "Database root password"
+  type        = string
+  sensitive   = true
+}
+
+variable "db_password" {
+  description = "Database password"
+  type        = string
+  sensitive   = true
+}

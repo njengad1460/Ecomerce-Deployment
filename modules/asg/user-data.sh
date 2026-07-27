@@ -1,4 +1,5 @@
 #!/bin/bash
+# Force recreation 1
 set -e
 exec > /var/log/user-data.log 2>&1  # log everything for debugging
 
@@ -20,8 +21,8 @@ systemctl start docker
 systemctl enable docker
 usermod -aG docker ubuntu
 
-# Install AWS CLI v2 for ARM64 instances (t4g family uses Graviton/aarch64)
-curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o /tmp/awscliv2.zip
+# Install AWS CLI v2 for x86_64 instances (t2/t3 families use amd64)
+curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
 unzip -q /tmp/awscliv2.zip -d /tmp
 /tmp/aws/install
 

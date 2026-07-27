@@ -18,9 +18,10 @@ resource "aws_instance" "app" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   subnet_id              = var.subnet_id
-  vpc_security_group_ids = [var.ec2_sg_id]
-  iam_instance_profile   = var.iam_instance_profile_name
-  key_name               = var.key_name
+  vpc_security_group_ids      = [var.ec2_sg_id]
+  iam_instance_profile        = var.iam_instance_profile_name
+  key_name                    = var.key_name
+  user_data_replace_on_change = true
 
   user_data = templatefile("${path.module}/user-data.sh", {
     project_name         = var.project_name
